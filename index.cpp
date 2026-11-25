@@ -16642,3 +16642,637 @@ int main() {
     return 0;
 }
     */
+/*
+frog jumps with k steps memoization
+TC-O(n*k)
+SC-O(n)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+    int jump(vector<int>& heights,int n,vector<int>&dp,int k){
+        if(n==0) return 0;
+        if(dp[n]!=-1) return dp[n];
+        int minSteps=INT_MAX;
+        for(int i=1; i<=k;i++){
+            if(n-i>=0){
+           int jumps=jump(heights,n-i,dp,k)+abs(heights[n]-heights[n-i]);
+            minSteps=min(minSteps,jumps);
+            }
+        }
+        return dp[n] = minSteps;
+    }
+public:
+    int frogJumpK(vector<int>& heights, int k) {
+     int n=heights.size();
+     vector<int> dp(n,-1);
+     return jump(heights,n-1,dp,k);
+        
+    }
+};
+
+int main() {
+
+    vector<int> heights = {10, 5, 20, 0, 15};
+    int k = 2;
+
+    Solution sol;
+    cout << sol.frogJumpK(heights, k) << endl;
+
+    return 0;
+}
+    */
+/*
+frog jumps with k steps tabulation
+TC-O(n*k)
+SC-O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int frogJumpK(vector<int>& heights, int k) {
+     int n=heights.size();
+     vector<int> dp(n,-1);
+     dp[0]=0;
+     for(int i=1;i<n;i++){
+        int minSteps=INT_MAX;
+        for(int j=1;j<=k;j++){
+        if(i-j>=0){
+            int jumps=dp[i-j]+abs(heights[i]-heights[i-j]);
+            minSteps=min(minSteps,jumps);
+        }
+    }
+       dp[i]=minSteps;
+     }
+     return dp[n-1];
+    }
+};
+
+int main() {
+
+    vector<int> heights = {10, 5, 20, 0, 15};
+    int k = 2;
+
+    Solution sol;
+    cout << sol.frogJumpK(heights, k) << endl;
+
+    return 0;
+}
+    */
+/*
+Max sum of Non adjacnt elemnts memoization
+TC-O(N)
+SC-O(N)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+    private:
+    int sum(vector<int> & nums, int n,vector<int>&dp){
+    if(n==0) return nums[0];
+    if(n<0) return 0;
+    if(dp[n]!=-1) return dp[n];
+    int pick=nums[n]+sum(nums,n-2,dp);
+    int notPick=sum(nums,n-1,dp);
+    return dp[n]=max(pick,notPick);
+    }
+public:
+    int maxNonAdjacentSum(vector<int>& nums) {
+     int n=nums.size();
+        vector<int> dp(n,-1);
+        if(n==0) return 0;
+     return sum(nums,n-1,dp);
+    }
+};
+
+int main() {
+    // Sample input
+    vector<int> nums = {2, 1, 4, 9};
+
+    Solution sol;
+    cout << sol.maxNonAdjacentSum(nums) << endl;
+
+    return 0;
+}
+    */
+   /*
+   Max sum of Non adjacnt elemnts tabulation
+   TC-O(N)
+   SC-O(1)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int maxNonAdjacentSum(vector<int>& nums) {
+     int n=nums.size();
+     if(n==0) return 0;
+     int prev=nums[0];
+     int prev2=0;
+    for(int i=1;i<n;i++){
+    int pick=nums[i]+prev2;
+    int notPick=prev;
+    int cur=max(pick,notPick);
+    prev2=prev;
+    prev=cur;
+     }
+     return prev;
+    }
+};
+
+int main() {
+    // Sample input
+    vector<int> nums = {2, 1, 4, 9};
+
+    Solution sol;
+    cout << sol.maxNonAdjacentSum(nums) << endl;
+
+    return 0;
+}
+    */
+   /*
+   
+
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int ninjaTraining(int n, vector<vector<int>>& points) {
+        // Write your solution here
+        
+    }
+};
+
+int main() {
+    // Sample input
+    vector<vector<int>> points = {
+        {1, 2, 5},
+        {3, 1, 1},
+        {3, 3, 3}
+    };
+    int n = points.size();
+
+    Solution sol;
+    cout << sol.ninjaTraining(n, points) << endl;
+
+    return 0;
+}
+       */
+/*
+house robber 2
+TC-O(n)
+SC-O(n)
+#include <bits/stdc++.h>
+using namespace std;
+int maxNonAdjacentSum(vector<int>& nums) {
+     int n=nums.size();
+     if(n==0) return 0;
+     int prev=nums[0];
+     int prev2=0;
+    for(int i=1;i<n;i++){
+    int pick=nums[i]+prev2;
+    int notPick=prev;
+    int cur=max(pick,notPick);
+    prev2=prev;
+    prev=cur;
+     }
+     return prev;
+    }
+   int rob(vector<int>& nums) {
+        int n=nums.size();
+        if(nums.size()==1) return nums[0];
+        vector<int> temp1,temp2;
+        for(int i=0;i<n;i++){
+            if(i!=0) temp1.push_back(nums[i]);
+            if(i!=n-1) temp2.push_back(nums[i]);
+        }
+        int ans1=maxNonAdjacentSum(temp1);
+        int ans2=maxNonAdjacentSum(temp2);
+        return max(ans1,ans2);
+    }
+
+int main() {
+    // Sample input
+    vector<int> nums = {2, 3,2} ;
+
+    cout << rob(nums) << endl;
+
+    return 0;
+}
+    */
+/*
+Ninja Training Memoization 
+TC-O(N*4*3)
+SC-O(n*4)*O(N)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+private:
+    int solve(int day, int last, vector<vector<int>>& points, vector<vector<int>>& dp) {
+        // Base case: day 0 — pick the highest points among tasks != last
+        if (day == 0) {
+            int maxi = 0;
+            for (int task = 0; task < 3; task++) {
+                if (task != last) {
+                    maxi = max(maxi, points[0][task]);
+                }
+            }
+            return dp[0][last] = maxi;
+        }
+
+        if (dp[day][last] != -1) {
+            return dp[day][last];
+        }
+
+        int maxi = 0;
+        for (int task = 0; task < 3; task++) {
+            if (task != last) {
+                int curPoints = points[day][task] + solve(day - 1, task, points, dp);
+                maxi = max(maxi, curPoints);
+            }
+        }
+
+        return dp[day][last] = maxi;
+    }
+
+public:
+    int ninjaTraining(int n, vector<vector<int>>& points) {
+        // last can be 0, 1, 2, or 3 (3 means "no previous task / any task allowed on last day")
+        vector<vector<int>> dp(n, vector<int>(4, -1));
+        return solve(n - 1, 3, points, dp);
+    }
+};
+
+int main() {
+    // Sample input
+    vector<vector<int>> points = {
+        {1, 2, 5},
+        {3, 1, 1},
+        {3, 3, 3}
+    };
+    int n = points.size();
+
+    Solution sol;
+    cout << sol.ninjaTraining(n, points) << endl;
+
+    return 0;
+}
+*/
+/*
+ninja training tabulation 
+TC-O(N*4*3)
+SC-O(n*4)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int ninjaTraining(int n, vector<vector<int>>& points) {
+        // dp[day][last] = max points on days 0..day given the restricted/next-day task 'last' (0..3)
+        vector<vector<int>> dp(n, vector<int>(4, 0));
+
+        // Base case: day 0
+        dp[0][0] = max(points[0][1], points[0][2]);
+        dp[0][1] = max(points[0][0], points[0][2]);
+        dp[0][2] = max(points[0][0], points[0][1]);
+        dp[0][3] = max({points[0][0], points[0][1], points[0][2]});
+
+        // Fill days 1 through n - 1
+        for (int day = 1; day < n; day++) {
+            for (int last = 0; last < 4; last++) {
+                int maxi = 0;
+                for (int task = 0; task < 3; task++) {
+                    if (task != last) {
+                        int curPoints = points[day][task] + dp[day - 1][task];
+                        maxi = max(maxi, curPoints);
+                    }
+                }
+                dp[day][last] = maxi;
+            }
+        }
+
+        return dp[n - 1][3];
+    }
+};
+
+int main() {
+    // Sample input
+    vector<vector<int>> points = {
+        {1, 2, 5},
+        {3, 1, 1},
+        {3, 3, 3}
+    };
+    int n = points.size();
+
+    Solution sol;
+    cout << sol.ninjaTraining(n, points) << endl;
+
+    return 0;
+}
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
