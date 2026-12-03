@@ -16920,7 +16920,7 @@ int main() {
     return 0;
 }
 */
-/*
+ /*
 ninja training tabulation 
 TC-O(N*4*3)
 SC-O(n*4)
@@ -16972,11 +16972,174 @@ int main() {
     return 0;
 }
 */
+/*
+Grid Unique paths memoization
+TC-O(N*M)
+SC-O((n-1)+(m-1))+O(N*M)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+     int find(int row,int col,vector<vector<int>>& dp){
+        if(row==0 && col==0) return 1;
+        if(row<0 || col<0) return 0;
+        if(dp[row][col]!=-1) return dp[row][col];
+        int up=find(row-1,col,dp);
+        int left=find(row,col-1,dp);
+        return dp[row][col]=up+left;
+    }
+public:
+    int uniquePaths(int m, int n) {
+        vector<vector<int>> dp(m, vector<int>(n, -1));
+        int ans=find(m-1,n-1,dp);
+        return ans;
+    }
+};
 
+int main() {
+    int m = 3, n = 3;
+    Solution sol;
+    cout << sol.uniquePaths(m, n) << endl;
 
+    return 0;
+}
+*/
+/*
+Grid Unique paths tabulation
+TC-O(N*M)
+SC-O(N*M)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int uniquePaths(int m, int n) {
+        vector<vector<int>> dp(m, vector<int>(n, 0));
+        dp[0][0] = 1;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == 0 && j == 0) {
+                    dp[0][0] = 1;
+                    continue;
+                }
 
+                int up = 0;
+                int left = 0;
 
+                if (i > 0)
+                    up = dp[i - 1][j];
+                if (j > 0)
+                    left = dp[i][j - 1];
 
+                dp[i][j] = up + left;
+            }
+        }
+        return dp[m - 1][n - 1];
+    }
+};
+
+int main() {
+    int m = 3, n = 3;
+    Solution sol;
+    cout << sol.uniquePaths(m, n) << endl;
+
+    return 0;
+}
+*/
+/*
+Unique oaths with obstacles
+TC-O(m*n)
+SC-O(m*n)+O(m+n)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+private:
+    int find(int row, int col, vector<vector<int>>& obstacleGrid, vector<vector<int>>& dp) {
+        if (row < 0 || col < 0) return 0;
+        if (obstacleGrid[row][col] == 1) return 0;
+        if (row == 0 && col == 0) return 1;
+        if (dp[row][col] != -1) return dp[row][col];
+
+        int up = find(row - 1, col, obstacleGrid, dp);
+        int left = find(row, col - 1, obstacleGrid, dp);
+        return dp[row][col] = up + left;
+    }
+
+public:
+    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {
+       int m = obstacleGrid.size();
+        int n = obstacleGrid[0].size();
+        vector<vector<int>> dp(m, vector<int>(n, -1));
+        return find(m - 1, n - 1, obstacleGrid, dp);
+        
+    }
+};
+
+int main() {
+    // Sample input (3 x 3 grid with obstacle at (1, 1) -> expected output: 2)
+    vector<vector<int>> obstacleGrid = {
+        {0, 0, 0},
+        {0, 1, 0},
+        {0, 0, 0}
+    };
+
+    Solution sol;
+    cout << sol.uniquePathsWithObstacles(obstacleGrid) << endl;
+
+    return 0;
+}
+*/
+/*
+unique paths with obstacles
+TC-O(m*n)
+SC-O(m*n)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {
+        int m = obstacleGrid.size();
+        int n = obstacleGrid[0].size();
+        vector<vector<int>> dp(m, vector<int>(n, 0));
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (obstacleGrid[i][j] == 1) {
+                    dp[i][j] = 0;
+                    continue;
+                }
+                if (i == 0 && j == 0) {
+                    dp[0][0] = 1;
+                    continue;
+                }
+
+                int up = 0;
+                int left = 0;
+
+                if (i > 0) up = dp[i - 1][j];
+                if (j > 0) left = dp[i][j - 1];
+
+                dp[i][j] = up + left;
+            }
+        }
+
+        return dp[m - 1][n - 1];
+    }
+};
+
+int main() {
+    vector<vector<int>> obstacleGrid = {
+        {0, 0, 0},
+        {0, 1, 0},
+        {0, 0, 0}
+    };
+
+    Solution sol;
+    cout << sol.uniquePathsWithObstacles(obstacleGrid) << endl;
+    return 0;
+}
+*/
 
 
 
