@@ -17402,3 +17402,121 @@ int main()
     return 0;
 }
 */
+/*
+cherry pickup 2
+TC-O(n*m*m)
+SC-O(n*m*m)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+ int find(int row,int col1,int col2,int n,int m,vector<vector<int>>&grid,vector<vector<vector<int>>> &dp){
+        if(col1<0 || col2<0 || col1>=m || col2>=m) return -1e9;
+        if(dp[row][col1][col2]!=-1) return dp[row][col1][col2];
+        if(row==n-1){
+            if(col1==col2) return grid[row][col1];
+            else return grid[row][col1]+grid[row][col2];
+        }
+        int maxi=INT_MIN;
+        for(int dcol1=-1;dcol1<=+1;dcol1++){
+            for(int dcol2=-1;dcol2<=+1;dcol2++){
+                int value=0;
+                if(col1==col2) value=grid[row][col1];
+                else value=grid[row][col1]+grid[row][col2];
+                value+=find(row+1,col1+dcol1,col2+dcol2,n,m,grid,dp);
+                dp[row][col1][col2]=maxi=max(maxi,value);
+            }
+        }
+        return maxi;
+    }
+public:
+    int cherryPickup(vector<vector<int>>& grid) {
+       int n=grid.size();
+      int m=grid[0].size();
+      vector<vector<vector<int>>> dp(n, vector<vector<int>>(m, vector<int>(m, -1)));
+      return find(0,0,m-1,n,m,grid,dp);
+    }
+};
+
+int main() {
+    // Sample input (4 x 3 grid -> expected output: 24)
+    vector<vector<int>> grid = {
+        {3, 1, 1},
+        {2, 5, 1},
+        {1, 5, 5},
+        {2, 1, 1}
+    };
+
+    Solution sol;
+    cout << sol.cherryPickup(grid) << endl;
+
+    return 0;
+}
+    */
+/*
+cherry pickup 2 (Tabulation)
+TC-O(n*m*m*9) -> O(n*m*m)
+SC-O(n*m*m)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int cherryPickup(vector<vector<int>>& grid) {
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<vector<int>>> dp(n, vector<vector<int>>(m, vector<int>(m, 0)));
+
+        // Base case: last row (n - 1)
+        for (int col1 = 0; col1 < m; col1++) {
+            for (int col2 = 0; col2 < m; col2++) {
+                if (col1 == col2) dp[n - 1][col1][col2] = grid[n - 1][col1];
+                else dp[n - 1][col1][col2] = grid[n - 1][col1] + grid[n - 1][col2];
+            }
+        }
+
+        // Bottom-up from row n - 2 down to 0
+        for (int row = n - 2; row >= 0; row--) {
+            for (int col1 = 0; col1 < m; col1++) {
+                for (int col2 = 0; col2 < m; col2++) {
+                    int curr = (col1 == col2) ? grid[row][col1] : grid[row][col1] + grid[row][col2];
+                    int maxi = -1e9;
+
+                    for (int dcol1 = -1; dcol1 <= 1; dcol1++) {
+                        for (int dcol2 = -1; dcol2 <= 1; dcol2++) {
+                            int nc1 = col1 + dcol1;
+                            int nc2 = col2 + dcol2;
+                            int nextVal = -1e9;
+
+                            if (nc1 >= 0 && nc1 < m && nc2 >= 0 && nc2 < m) {
+                                nextVal = dp[row + 1][nc1][nc2];
+                            }
+
+                            maxi = max(maxi, curr + nextVal);
+                        }
+                    }
+
+                    dp[row][col1][col2] = maxi;
+                }
+            }
+        }
+
+        return dp[0][0][m - 1];
+    }
+};
+
+int main() {
+    // Sample input (4 x 3 grid -> expected output: 24)
+    vector<vector<int>> grid = {
+        {3, 1, 1},
+        {2, 5, 1},
+        {1, 5, 5},
+        {2, 1, 1}
+    };
+
+    Solution sol;
+    cout << sol.cherryPickup(grid) << endl;
+
+    return 0;
+}
+    */
