@@ -15078,11 +15078,11 @@ int main() {
         {3, 8, 2},
         {5, 3, 5}
     };
-    
+
     int result = minimumEffortPath(heights);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 }
     */
@@ -15107,7 +15107,7 @@ int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int
       int stops=it.first;
       int node=it.second.first;
       int cost=it.second.second;
-      
+
       if(stops>k) continue;
       for(auto iter:adj[node]){
         int adjNode=iter.first;
@@ -15131,11 +15131,11 @@ int main() {
         {2, 3, 200}
     };
     int src = 0, dst = 3, k = 1;
-    
+
     int result = findCheapestPrice(n, flights, src, dst, k);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 }
     */
@@ -15161,9 +15161,9 @@ queue<pair<int, int>> q;
        int nextNode = (1LL * node * arr[i]) % mod;
         if (steps + 1 < dist[nextNode]) {
                 dist[nextNode] = steps + 1;
-                
+
                 if (nextNode == end) return steps + 1;
-                
+
                 q.push({nextNode, steps + 1});
     }
    }
@@ -15173,11 +15173,11 @@ return -1;
 int main() {
     vector<int> arr = {2, 5, 7};
     int start = 3, end = 30;
-    
+
     int result = minimumMultiplications(arr, start, end);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 }
     */
@@ -15233,11 +15233,11 @@ int main() {
         {0, 4, 5},
         {4, 6, 2}
     };
-    
+
     int result = countPaths(n, roads);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 }
 */
@@ -15281,15 +15281,15 @@ int main() {
         {2, 0, 1}
     };
     int src = 2;
-    
+
     vector<int> result = bellmanFord(V, edges, src);
-    
+
     cout << "Result: ";
     for (int dist : result) {
         cout << dist << " ";
     }
     cout << endl;
-    
+
     return 0;
 }
     */
@@ -15338,9 +15338,9 @@ int main() {
         {-1, -1, 0, 1},
         {3, -1, -1, 0}
     };
-    
+
     shortest_distance(matrix);
-    
+
     cout << "Result Matrix:" << endl;
     for (int i = 0; i < matrix.size(); i++) {
         for (int j = 0; j < matrix[0].size(); j++) {
@@ -15348,7 +15348,7 @@ int main() {
         }
         cout << endl;
     }
-    
+
     return 0;
 }
 */
@@ -15359,16 +15359,16 @@ using namespace std;
 
 int findTheCity(int n, vector<vector<int>>& edges, int distanceThreshold) {
     vector<vector<int>> dist(n, vector<int>(n, 1e9));
-    
+
     for (auto it : edges) {
         dist[it[0]][it[1]] = it[2];
         dist[it[1]][it[0]] = it[2];
     }
-    
+
     for (int i = 0; i < n; i++) {
         dist[i][i] = 0;
     }
-    
+
     // Floyd-Warshall Algorithm
     for (int k = 0; k < n; k++) {
         for (int i = 0; i < n; i++) {
@@ -15378,10 +15378,10 @@ int findTheCity(int n, vector<vector<int>>& edges, int distanceThreshold) {
             }
         }
     }
-    
+
     int minCities = n;
     int city = -1;
-    
+
     for (int i = 0; i < n; i++) {
         int cnt = 0;
         for (int j = 0; j < n; j++) {
@@ -15395,7 +15395,7 @@ int findTheCity(int n, vector<vector<int>>& edges, int distanceThreshold) {
             city = i;
         }
     }
-    
+
     return city;
 }
 
@@ -15408,11 +15408,11 @@ int main() {
         {2, 3, 1}
     };
     int distanceThreshold = 4;
-    
+
     int result = findTheCity(n, edges, distanceThreshold);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 }
     */
@@ -15426,20 +15426,20 @@ int networkDelayTime(vector<vector<int>>& times, int n, int k) {
     // 1-indexed nodes, so size n + 1
     vector<int> dist(n + 1, 1e9);
     dist[k] = 0;
-    
+
     // Bellman-Ford: Relax all edges V - 1 times (where V = n)
     for (int i = 0; i < n - 1; i++) {
         for (auto& edge : times) {
             int u = edge[0];
             int v = edge[1];
             int w = edge[2];
-            
+
             if (dist[u] != 1e9 && dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
             }
         }
     }
-    
+
     // Find the maximum time required to reach any node
     int maxWaitTime = 0;
     for (int i = 1; i <= n; i++) {
@@ -15448,7 +15448,7 @@ int networkDelayTime(vector<vector<int>>& times, int n, int k) {
         }
         maxWaitTime = max(maxWaitTime, dist[i]);
     }
-    
+
     return maxWaitTime;
 }
 
@@ -15459,11 +15459,11 @@ int main() {
         {3, 4, 1}
     };
     int n = 4, k = 2;
-    
+
     int result = networkDelayTime(times, n, k);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 */
 /*
@@ -15473,35 +15473,35 @@ using namespace std;
 int swimInWater(vector<vector<int>>& grid) {
     int n = grid.size();
 
-    priority_queue<pair<int, pair<int, int>>, 
-                   vector<pair<int, pair<int, int>>>, 
+    priority_queue<pair<int, pair<int, int>>,
+                   vector<pair<int, pair<int, int>>>,
                    greater<pair<int, pair<int, int>>>> pq;
-                   
+
     vector<vector<int>> vis(n, vector<int>(n, 0));
-    
+
     pq.push({grid[0][0], {0, 0}});
     vis[0][0] = 1;
-    
+
     int dr[] = {-1, 0, 1, 0};
     int dc[] = {0, 1, 0, -1};
-    
+
     while (!pq.empty()) {
         auto it = pq.top();
         pq.pop();
-        
+
         int elev = it.first;
         int r = it.second.first;
         int c = it.second.second;
-        
+
         // If we reached the bottom-right corner, return the max elevation encountered
         if (r == n - 1 && c == n - 1) {
             return elev;
         }
-        
+
         for (int i = 0; i < 4; i++) {
             int nr = r + dr[i];
             int nc = c + dc[i];
-            
+
             if (nr >= 0 && nr < n && nc >= 0 && nc < n && !vis[nr][nc]) {
                 vis[nr][nc] = 1;
                 // The new max elevation is the maximum between our current path max and the neighbor's cell value
@@ -15509,7 +15509,7 @@ int swimInWater(vector<vector<int>>& grid) {
             }
         }
     }
-    
+
     return 0;
 }
 
@@ -15518,11 +15518,11 @@ int main() {
         {0, 2},
         {1, 3}
     };
-    
+
     int result = swimInWater(grid);
-    
+
     cout << "Result: " << result << endl;
-    
+
     return 0;
 }
     */
@@ -15566,7 +15566,7 @@ int main() {
         {1, 4, 5},
         {4, 2, 7}
     };
-    
+
     // Converting edges to adjacency list for Prim's algorithm
     vector<vector<int>> adj[V];
     for (auto it : edges) {
@@ -15575,16 +15575,16 @@ int main() {
         adj[it[0]].push_back(tmp1);
         adj[it[1]].push_back(tmp2);
     }
-    
+
     int result = spanningTree(V, adj);
-    
+
     cout << "Result (MST Weight): " << result << endl;
-    
+
     return 0;
 }
     */
 /*
-Disjoint set union by rank 
+Disjoint set union by rank
 TC-O(4alpha)
 #include <bits/stdc++.h>
 using namespace std;
@@ -15610,15 +15610,15 @@ public:
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return; // Already in the same set
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++; // Height increases only when merging trees of equal rank
@@ -15629,7 +15629,7 @@ public:
 int main() {
     int n = 7;
     DisjointSet ds(n);
-    
+
     ds.unionByRank(1, 2);
     ds.unionByRank(2, 3);
     ds.unionByRank(4, 5);
@@ -15654,7 +15654,7 @@ int main() {
 }
 */
 /*
-Disjoint set union by rank 
+Disjoint set union by rank
 TC-O(4alpha)
 #include <bits/stdc++.h>
 using namespace std;
@@ -15680,7 +15680,7 @@ public:
     void unionBySize(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return; // Already in the same set
 
         // Attach smaller tree under the larger tree
@@ -15692,7 +15692,7 @@ public:
             size[rootU] += size[rootV];
         }
     }
-    
+
     // Optional utility to get the size of the component a node belongs to
     int getComponentSize(int node) {
         return size[findParent(node)];
@@ -15702,11 +15702,11 @@ public:
 int main() {
     int n = 7;
     DisjointSet ds(n);
-    
+
     ds.unionBySize(1, 2);
     ds.unionBySize(2, 3);
     ds.unionBySize(4, 5);
-    
+
     cout << "Size of component containing 1: " << ds.getComponentSize(1) << endl; // Output: 3
     cout << "Size of component containing 4: " << ds.getComponentSize(4) << endl; // Output: 2
 
@@ -15714,7 +15714,7 @@ int main() {
 }
 */
 /*
-Kruskals algorithem 
+Kruskals algorithem
 TC-O(ElogE)
 SC-O(V)
 #include <bits/stdc++.h>
@@ -15741,15 +15741,15 @@ public:
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++;
@@ -15793,11 +15793,11 @@ int main() {
         {1, 4, 5},
         {4, 2, 7}
     };
-    
+
     int result = kruskalMST(V, edges);
-    
+
     cout << "Result (MST Weight): " << result << endl;
-    
+
     return 0;
 }
     */
@@ -15828,15 +15828,15 @@ public:
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++;
@@ -15861,7 +15861,7 @@ int findCircleNum(vector<vector<int>>& isConnected) {
         }
     }
     return cnt;
-    
+
 }
 
 int main() {
@@ -15870,11 +15870,11 @@ int main() {
         {1, 1, 0},
         {0, 0, 1}
     };
-    
+
     int result = findCircleNum(isConnected);
-    
+
     cout << "Number of Provinces: " << result << endl; // Expected: 2
-    
+
     return 0;
 }
     */
@@ -15904,15 +15904,15 @@ class DisjointSet {
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++;
@@ -15947,11 +15947,11 @@ int makeConnected(int n, vector<vector<int>>& connections) {
 int main() {
     int n = 4;
     vector<vector<int>> connections = {{0, 1}, {0, 2}, {1, 2}};
-    
+
     int result = makeConnected(n, connections);
-    
+
     cout << "Minimum operations needed: " << result << endl; // Expected: 1
-    
+
     return 0;
 }
     */
@@ -15982,15 +15982,15 @@ public:
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++;
@@ -16040,9 +16040,9 @@ int main() {
         {"Mary", "mary@mail.com"},
         {"John", "johnnybravo@mail.com"}
     };
-    
+
     vector<vector<string>> result = accountsMerge(accounts);
-    
+
     cout << "Merged Accounts:" << endl;
     for (auto& acc : result) {
         cout << acc[0] << ": ";
@@ -16051,7 +16051,7 @@ int main() {
         }
         cout << endl;
     }
-    
+
     return 0;
 }
     */
@@ -16082,15 +16082,15 @@ public:
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++;
@@ -16101,10 +16101,10 @@ public:
 vector<int> numIslands2(int m, int n, vector<vector<int>>& positions) {
     // Total cells = m rows * n columns
     DisjointSet ds(m * n);
-    
+
     // Visited matrix sized by rows (m) and columns (n)
     vector<vector<int>> vis(m, vector<int>(n, 0));
-    
+
     int cnt = 0;
     vector<int> ans;
     int dr[] = {-1, 0, 1, 0};
@@ -16113,26 +16113,26 @@ vector<int> numIslands2(int m, int n, vector<vector<int>>& positions) {
     for (auto it : positions) {
         int row = it[0];
         int col = it[1];
-        
+
         // If this position is already land, just push the current count
         if (vis[row][col] == 1) {
             ans.push_back(cnt);
             continue;
         }
-        
+
         vis[row][col] = 1;
         cnt++; // New land opens up a new island
-        
+
         int nodeNum = row * n + col; // Flattening using columns (n)
-        
+
         for (int i = 0; i < 4; i++) {
             int nrow = row + dr[i];
             int ncol = col + dc[i];
-            
+
             // Correct boundary check: 0 <= nrow < m and 0 <= ncol < n
             if (nrow >= 0 && nrow < m && ncol >= 0 && ncol < n && vis[nrow][ncol] == 1) {
                 int adjNodeNum = nrow * n + ncol;
-                
+
                 // If they belong to different components, merge them and reduce island count
                 if (ds.findParent(nodeNum) != ds.findParent(adjNodeNum)) {
                     cnt--;
@@ -16148,15 +16148,15 @@ vector<int> numIslands2(int m, int n, vector<vector<int>>& positions) {
 int main() {
     int m = 4, n = 5; // m = 4 rows, n = 5 columns
     vector<vector<int>> positions = {{1, 1}, {0, 1}, {3, 3}, {3, 4}};
-    
+
     vector<int> result = numIslands2(m, n, positions);
-    
+
     cout << "Islands after each operation: ";
     for (int cnt : result) {
         cout << cnt << " ";
     }
     cout << endl;
-    
+
     return 0;
 }
     */
@@ -16186,13 +16186,13 @@ public:
     void unionBySize(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (size[rootU] < size[rootV]) {
             parent[rootU] = rootV;
             size[rootV] += size[rootU];
-        } 
+        }
         else {
             parent[rootV] = rootU;
             size[rootU] += size[rootV];
@@ -16252,11 +16252,11 @@ int main() {
         {1, 0},
         {0, 1}
     };
-    
+
     int result = largestIsland(grid);
-    
+
     cout << "Largest Island Size: " << result << endl; // Expected: 3
-    
+
     return 0;
 }
     */
@@ -16286,15 +16286,15 @@ public:
     void unionByRank(int u, int v) {
         int rootU = findParent(u);
         int rootV = findParent(v);
-        
+
         if (rootU == rootV) return;
 
         if (rank[rootU] < rank[rootV]) {
             parent[rootU] = rootV;
-        } 
+        }
         else if (rank[rootV] < rank[rootU]) {
             parent[rootV] = rootU;
-        } 
+        }
         else {
             parent[rootV] = rootU;
             rank[rootU]++;
@@ -16316,8 +16316,8 @@ int removeStones(vector<vector<int>>& stones) {
         int nodeRow=it[0];
         int nodeCol=it[1]+maxRow+1;
         ds.unionByRank(nodeRow,nodeCol);
-        stoneNodes[nodeRow]=1; 
-        stoneNodes[nodeCol]=1; 
+        stoneNodes[nodeRow]=1;
+        stoneNodes[nodeCol]=1;
     }
     int cnt=0;
     for(auto it:stoneNodes){
@@ -16332,11 +16332,11 @@ int main() {
     vector<vector<int>> stones = {
         {0, 0}, {0, 1}, {1, 0}, {1, 2}, {2, 1}, {2, 2}
     };D
-    
+
     int result = removeStones(stones);
-    
+
     cout << "Max stones removed: " << result << endl; // Expected: 5
-    
+
     return 0;
 }
     */
@@ -16353,7 +16353,7 @@ void dfs(int node,vector<int> &vis,vector<vector<int>> &adj,stack<int> &st){
             dfs(it,vis,adj,st);
         }
     }
-    
+
     st.push(node);
 }
 void dfs2(int node,vector<int> &vis,vector<int> adj2[]){
@@ -16400,11 +16400,11 @@ int main() {
         {4},
         {}
     };
-    
+
     int result = countSCCs(V, adj);
-    
+
     cout << "Number of Strongly Connected Components: " << result << endl;
-    
+
     return 0;
 }
     */
@@ -16457,15 +16457,15 @@ public:
 int main() {
     int n = 4;
     vector<vector<int>> connections = {{0, 1}, {1, 2}, {2, 0}, {1, 3}};
-    
+
     Solution obj;
     vector<vector<int>> result = obj.criticalConnections(n, connections);
-    
+
     cout << "Bridges (Critical Connections):" << endl;
     for (auto& edge : result) {
         cout << "[" << edge[0] << ", " << edge[1] << "] " << endl;
     }
-    
+
     return 0;
 }
     */
@@ -16512,7 +16512,7 @@ public:
         if(!vis[i]){
             dfs(i,-1,vis,tin,low,mark,adj);
         }
-    } 
+    }
     vector<int> ans;
     for(int i=0;i<V;i++){
         if(mark[i]==1){
@@ -16533,20 +16533,20 @@ int main() {
         {0, 2, 4},
         {3}
     };
-    
+
     Solution obj;
     vector<int> result = obj.articulationPoints(V, adj);
-    
+
     cout << "Articulation Points: ";
     for (int node : result) {
         cout << node << " ";
     }
     cout << endl;
-    
+
     return 0;
 }
     */
-//DP 7/11/2026
+// DP 7/11/2026
 /*
 Climb stairs
 #include <bits/stdc++.h>
@@ -16556,17 +16556,17 @@ class Solution {
 public:
     int climbStairs(int n) {
         if (n <= 1) return 1;
-        
+
         int prev2 = 1; // ways to reach step n-2
         int prev1 = 1; // ways to reach step n-1
         int current = 0;
-        
+
         for (int i = 2; i <= n; i++) {
             current = prev1 + prev2;
             prev2 = prev1;
             prev1 = current;
         }
-        
+
         return prev1;
     }
 };
@@ -16575,9 +16575,9 @@ int main() {
     int n = 4;
     Solution obj;
     int result = obj.climbStairs(n);
-    
+
     cout << "Number of distinct ways: " << result << endl; // Expected for n=5: 8
-    
+
     return 0;
 }
 */
@@ -16612,36 +16612,36 @@ int main() {
     return 0;
 }
     */
-   /*
+/*
 frog jumps dp tabulation
 TC-O(n)
 SC-O(1)
-   
+
 #include <bits/stdc++.h>
 using namespace std;
-    int frogJump(vector<int>& heights) {
-        int n=heights.size();
-        vector<int> dp(n,0);
-        dp[0]=0;
-        for(int i=1;i<n;i++){
-        int fs=dp[i-1]+abs(heights[i]-heights[i-1]);
-        int ls=INT_MAX;
-        if(i>1){
-       ls=dp[i-2]+abs(heights[i]-heights[i-2]);
-        }
-        dp[i]=min(fs,ls);
-        }
-        return dp[n-1];
-    }
+ int frogJump(vector<int>& heights) {
+     int n=heights.size();
+     vector<int> dp(n,0);
+     dp[0]=0;
+     for(int i=1;i<n;i++){
+     int fs=dp[i-1]+abs(heights[i]-heights[i-1]);
+     int ls=INT_MAX;
+     if(i>1){
+    ls=dp[i-2]+abs(heights[i]-heights[i-2]);
+     }
+     dp[i]=min(fs,ls);
+     }
+     return dp[n-1];
+ }
 int main() {
-    // Example 1 input
-    vector<int> heights = {2, 1, 3, 5, 4};
+ // Example 1 input
+ vector<int> heights = {2, 1, 3, 5, 4};
 
-    cout <<frogJump(heights) << endl;
+ cout <<frogJump(heights) << endl;
 
-    return 0;
+ return 0;
 }
-    */
+ */
 /*
 frog jumps with k steps memoization
 TC-O(n*k)
@@ -16667,7 +16667,7 @@ public:
      int n=heights.size();
      vector<int> dp(n,-1);
      return jump(heights,n-1,dp,k);
-        
+
     }
 };
 
@@ -16755,70 +16755,70 @@ int main() {
     return 0;
 }
     */
-   /*
-   Max sum of Non adjacnt elemnts tabulation
-   TC-O(N)
-   SC-O(1)
+/*
+Max sum of Non adjacnt elemnts tabulation
+TC-O(N)
+SC-O(1)
 #include <bits/stdc++.h>
 using namespace std;
 
 class Solution {
 public:
-    int maxNonAdjacentSum(vector<int>& nums) {
-     int n=nums.size();
-     if(n==0) return 0;
-     int prev=nums[0];
-     int prev2=0;
-    for(int i=1;i<n;i++){
-    int pick=nums[i]+prev2;
-    int notPick=prev;
-    int cur=max(pick,notPick);
-    prev2=prev;
-    prev=cur;
-     }
-     return prev;
-    }
+ int maxNonAdjacentSum(vector<int>& nums) {
+  int n=nums.size();
+  if(n==0) return 0;
+  int prev=nums[0];
+  int prev2=0;
+ for(int i=1;i<n;i++){
+ int pick=nums[i]+prev2;
+ int notPick=prev;
+ int cur=max(pick,notPick);
+ prev2=prev;
+ prev=cur;
+  }
+  return prev;
+ }
 };
 
 int main() {
-    // Sample input
-    vector<int> nums = {2, 1, 4, 9};
+ // Sample input
+ vector<int> nums = {2, 1, 4, 9};
 
-    Solution sol;
-    cout << sol.maxNonAdjacentSum(nums) << endl;
+ Solution sol;
+ cout << sol.maxNonAdjacentSum(nums) << endl;
 
-    return 0;
+ return 0;
+}
+ */
+/*
+
+
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+ int ninjaTraining(int n, vector<vector<int>>& points) {
+     // Write your solution here
+
+ }
+};
+
+int main() {
+ // Sample input
+ vector<vector<int>> points = {
+     {1, 2, 5},
+     {3, 1, 1},
+     {3, 3, 3}
+ };
+ int n = points.size();
+
+ Solution sol;
+ cout << sol.ninjaTraining(n, points) << endl;
+
+ return 0;
 }
     */
-   /*
-   
-
-#include <bits/stdc++.h>
-using namespace std;
-
-class Solution {
-public:
-    int ninjaTraining(int n, vector<vector<int>>& points) {
-        // Write your solution here
-        
-    }
-};
-
-int main() {
-    // Sample input
-    vector<vector<int>> points = {
-        {1, 2, 5},
-        {3, 1, 1},
-        {3, 3, 3}
-    };
-    int n = points.size();
-
-    Solution sol;
-    cout << sol.ninjaTraining(n, points) << endl;
-
-    return 0;
-}
-       */
 /*
 house robber 2
 TC-O(n)
@@ -16862,7 +16862,7 @@ int main() {
 }
     */
 /*
-Ninja Training Memoization 
+Ninja Training Memoization
 TC-O(N*4*3)
 SC-O(n*4)*O(N)
 #include <bits/stdc++.h>
@@ -16920,8 +16920,8 @@ int main() {
     return 0;
 }
 */
- /*
-ninja training tabulation 
+/*
+ninja training tabulation
 TC-O(N*4*3)
 SC-O(n*4)
 #include <bits/stdc++.h>
@@ -16929,47 +16929,47 @@ using namespace std;
 
 class Solution {
 public:
-    int ninjaTraining(int n, vector<vector<int>>& points) {
-        // dp[day][last] = max points on days 0..day given the restricted/next-day task 'last' (0..3)
-        vector<vector<int>> dp(n, vector<int>(4, 0));
+   int ninjaTraining(int n, vector<vector<int>>& points) {
+       // dp[day][last] = max points on days 0..day given the restricted/next-day task 'last' (0..3)
+       vector<vector<int>> dp(n, vector<int>(4, 0));
 
-        // Base case: day 0
-        dp[0][0] = max(points[0][1], points[0][2]);
-        dp[0][1] = max(points[0][0], points[0][2]);
-        dp[0][2] = max(points[0][0], points[0][1]);
-        dp[0][3] = max({points[0][0], points[0][1], points[0][2]});
+       // Base case: day 0
+       dp[0][0] = max(points[0][1], points[0][2]);
+       dp[0][1] = max(points[0][0], points[0][2]);
+       dp[0][2] = max(points[0][0], points[0][1]);
+       dp[0][3] = max({points[0][0], points[0][1], points[0][2]});
 
-        // Fill days 1 through n - 1
-        for (int day = 1; day < n; day++) {
-            for (int last = 0; last < 4; last++) {
-                int maxi = 0;
-                for (int task = 0; task < 3; task++) {
-                    if (task != last) {
-                        int curPoints = points[day][task] + dp[day - 1][task];
-                        maxi = max(maxi, curPoints);
-                    }
-                }
-                dp[day][last] = maxi;
-            }
-        }
+       // Fill days 1 through n - 1
+       for (int day = 1; day < n; day++) {
+           for (int last = 0; last < 4; last++) {
+               int maxi = 0;
+               for (int task = 0; task < 3; task++) {
+                   if (task != last) {
+                       int curPoints = points[day][task] + dp[day - 1][task];
+                       maxi = max(maxi, curPoints);
+                   }
+               }
+               dp[day][last] = maxi;
+           }
+       }
 
-        return dp[n - 1][3];
-    }
+       return dp[n - 1][3];
+   }
 };
 
 int main() {
-    // Sample input
-    vector<vector<int>> points = {
-        {1, 2, 5},
-        {3, 1, 1},
-        {3, 3, 3}
-    };
-    int n = points.size();
+   // Sample input
+   vector<vector<int>> points = {
+       {1, 2, 5},
+       {3, 1, 1},
+       {3, 3, 3}
+   };
+   int n = points.size();
 
-    Solution sol;
-    cout << sol.ninjaTraining(n, points) << endl;
+   Solution sol;
+   cout << sol.ninjaTraining(n, points) << endl;
 
-    return 0;
+   return 0;
 }
 */
 /*
@@ -17071,7 +17071,7 @@ public:
         int n = obstacleGrid[0].size();
         vector<vector<int>> dp(m, vector<int>(n, -1));
         return find(m - 1, n - 1, obstacleGrid, dp);
-        
+
     }
 };
 
@@ -17140,302 +17140,265 @@ int main() {
     return 0;
 }
 */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
+/*
+minPathsum memoization
+TC-O(M*N)
+SC-O(M*N)+O(M+N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    int find(int row, int col, vector<vector<int>>& grid, vector<vector<int>>& dp) {
+        if (row == 0 && col == 0) return grid[0][0];
+        if (row < 0 || col < 0) return 1e9;
+        if (dp[row][col] != -1) return dp[row][col];
+
+        int up = grid[row][col] + find(row - 1, col, grid, dp);
+        int left = grid[row][col] + find(row, col - 1, grid, dp);
+        return dp[row][col] = min(up, left);
+    }
+
+public:
+    int minPathSum(vector<vector<int>>& grid) {
+        int m = grid.size();
+        int n = grid[0].size();
+        vector<vector<int>> dp(m, vector<int>(n, -1));
+        return find(m - 1, n - 1, grid, dp);
+    }
+};
+
+int main() {
+    vector<vector<int>> grid = {
+        {1, 3, 1},
+        {1, 5, 1},
+        {4, 2, 1}
+    };
+
+    Solution sol;
+    cout << sol.minPathSum(grid) << endl;
+    return 0;
+}
+*/
+/*
+minPathsum tabulation
+TC-O(M*N)
+SC-O(M*N)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int minPathSum(vector<vector<int>>& grid) {
+        int m = grid.size();
+        int n = grid[0].size();
+        vector<vector<int>> dp(m, vector<int>(n, 0));
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == 0 && j == 0) {
+                    dp[i][j] = grid[0][0];
+                } else {
+                    int up = 1e9;
+                    int left = 1e9;
+
+                    if (i > 0) up = grid[i][j] + dp[i - 1][j];
+                    if (j > 0) left = grid[i][j] + dp[i][j - 1];
+
+                    dp[i][j] = min(up, left);
+                }
+            }
+        }
+
+        return dp[m - 1][n - 1];
+    }
+};
+
+int main() {
+    vector<vector<int>> grid = {
+        {1, 3, 1},
+        {1, 5, 1},
+        {4, 2, 1}
+    };
+
+    Solution sol;
+    cout << sol.minPathSum(grid) << endl;
+    return 0;
+}
+*/
+/*
+triangle memoization
+TC-O(N*N)
+SC-O(N*N)+O(N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+  int find(int row,int col,int n,vector<vector<int>>&triangle,vector<vector<int>> &dp){
+        if(row==n-1) return triangle[n-1][col];
+        if(dp[row][col]!=-1) return dp[row][col];
+        int bottom=triangle[row][col]+find(row+1,col,n,triangle,dp);
+        int dg=triangle[row][col]+find(row+1,col+1,n,triangle,dp);
+        return dp[row][col]=min(bottom,dg);
+    }
+public:
+    int minimumTotal(vector<vector<int>>& triangle) {
+    int n=triangle.size();
+    vector<vector<int>> dp(n,vector<int> (triangle[n-1].size(),-1));
+    return find(0,0,n,triangle,dp);
+    }
+};
+
+int main() {
+    // Sample input (4 rows -> expected output: 11)
+    vector<vector<int>> triangle = {
+        {2},
+        {3, 4},
+        {6, 5, 7},
+        {4, 1, 8, 3}
+    };
+
+    Solution sol;
+    cout << sol.minimumTotal(triangle) << endl;
+
+    return 0;
+}
+*/
+/*
+triangle tabulation
+TC-O(N*N)
+SC-O(N*N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int minimumTotal(vector<vector<int>>& triangle) {
+    int n=triangle.size();
+    vector<vector<int>> dp(n,vector<int> (n,0));
+    for(int j=0;j<n;j++) dp[n-1][j]=triangle[n-1][j];
+    for(int i=n-2;i>=0;i--){
+      for(int j=i;j>=0;j--){
+        int d=triangle[i][j]+dp[i+1][j];
+        int dg=triangle[i][j]+dp[i+1][j+1];
+        dp[i][j]=min(d,dg);
+      }
+    }
+    return dp[0][0];
+}
+};
+
+int main() {
+    // Sample input (4 rows -> expected output: 11)
+    vector<vector<int>> triangle = {
+        {2},
+        {3, 4},
+        {6, 5, 7},
+        {4, 1, 8, 3}
+    };
+
+    Solution sol;
+    cout << sol.minimumTotal(triangle) << endl;
+
+    return 0;
+}
+*/
+/*
+minimum falling path sum memoization
+TC-O(N*N)
+SC-O(N*N)+O(N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    int find(int row, int col, int n, vector<vector<int>>& matrix, vector<vector<int>>& dp) {
+        if (col < 0 || col >= n || row >= n) return 1e9;
+        if (row == n - 1) return matrix[row][col];
+        if (dp[row][col] != INT_MIN) return dp[row][col];
+
+        int down = matrix[row][col] + find(row + 1, col, n, matrix, dp);
+        int left = matrix[row][col] + find(row + 1, col - 1, n, matrix, dp);
+        int right = matrix[row][col] + find(row + 1, col + 1, n, matrix, dp);
+
+        return dp[row][col] = min({down, left, right});
+    }
+
+public:
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        int n = matrix.size();
+        int ans = 1e9;
+        vector<vector<int>> dp(n, vector<int>(n, INT_MIN));
+
+        for (int j = 0; j < n; j++) {
+            ans = min(ans, find(0, j, n, matrix, dp));
+        }
+
+        return ans;
+    }
+};
+
+int main() {
+    vector<vector<int>> matrix = {
+        {2, 1, 3},
+        {6, 5, 4},
+        {7, 8, 9}
+    };
+
+    Solution sol;
+    cout << sol.minFallingPathSum(matrix) << endl;
+    return 0;
+}
+*/
+/*
+min falling path sum tabulation
+TC-O(N*N)
+SC-O(N*N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution
+{
+public:
+    int minFallingPathSum(vector<vector<int>> &matrix)
+    {
+        int n = matrix.size();
+        vector<vector<int>> dp(n, vector<int>(n, INT_MIN));
+        for (int j = 0; j < n; j++)
+        {
+            dp[n - 1][j] = matrix[n - 1][j];
+        }
+        for (int i = n - 2; i >= 0; i--)
+        {
+            for (int j = n - 1; j >= 0; j--)
+            {
+                int down = matrix[i][j] + dp[i + 1][j];
+                int left = 1e9;
+                int right = 1e9;
+
+                if (j > 0)
+                    left = matrix[i][j] + dp[i + 1][j - 1];
+                if (j < n - 1)
+                    right = matrix[i][j] + dp[i + 1][j + 1];
+
+                dp[i][j] = min({down, left, right});
+            }
+        }
+        int mini = INT_MAX;
+        for (int j = 0; j < n; j++)
+        {
+            if (dp[0][j] < mini)
+                mini = dp[0][j];
+        }
+        return mini;
+    }
+};
+
+int main()
+{
+    vector<vector<int>> matrix = {
+        {2, 1, 3},
+        {6, 5, 4},
+        {7, 8, 9}};
+
+    Solution sol;
+    cout << sol.minFallingPathSum(matrix) << endl;
+    return 0;
+}
+*/
