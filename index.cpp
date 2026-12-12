@@ -17520,3 +17520,409 @@ int main() {
     return 0;
 }
     */
+/*
+Buy and sell stock 2 memoization
+TC-O(n.2)
+SC-O(n.2)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+    int find(int idx,int buy,vector<int>&prices,vector<vector<int>> &dp){
+        if(idx==prices.size()) return 0;
+        if(dp[idx][buy]!=-1) return dp[idx][buy];
+        int profit=0;
+        if(buy){
+        profit=max(-prices[idx]+find(idx+1,0,prices,dp),0+find(idx+1,1,prices,dp));
+    }
+    else{
+        profit=max(prices[idx]+find(idx+1,1,prices,dp),0+find(idx+1,0,prices,dp));
+    }
+    return dp[idx][buy]=profit;
+    }
+public:
+    int maxProfit(vector<int>& prices) {
+    vector<vector<int>> dp(prices.size(),vector<int> (2,-1));
+    return find(0,1,prices,dp);         
+    }
+};
+
+int main() {
+    vector<int> prices = {7, 1, 5, 3, 6, 4};
+
+    Solution sol;
+    cout << sol.maxProfit(prices) << endl;
+
+    return 0;
+}
+*/
+/*
+Buy and sell stock 2 tabulation
+TC-O(n.2)
+SC-O(n.2)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+    int n = prices.size();
+        vector<vector<int>> dp(n + 1, vector<int>(2, 0));
+        dp[n][0] = dp[n][1] = 0;
+        for (int idx = n-1; idx >= 0; idx--) {
+            for (int buy = 0; buy <= 1; buy++) {
+                int profit = 0;
+                if (buy) {
+                    profit =
+                        max(-prices[idx] + dp[idx + 1][0], 0 + dp[idx + 1][1]);
+                } else {
+                    profit =
+                        max(prices[idx] + dp[idx + 1][1], 0 + dp[idx + 1][0]);
+                }
+                dp[idx][buy] = profit;
+            }
+        }
+        return dp[0][1];
+    }
+};
+
+int main() {
+    vector<int> prices = {7, 1, 5, 3, 6, 4};
+
+    Solution sol;
+    cout << sol.maxProfit(prices) << endl;
+
+    return 0;
+}
+    */
+/*
+buy and sell stock 3 memoization
+TC-O(N*2*3)
+SC-O(N*2*3)+O(N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    int find(int idx,int buy,int cap,vector<int>& prices,int n,vector<vector<vector<int>>> &dp){
+        if(idx==n || cap==0) return 0;
+        if(dp[idx][buy][cap]!=-1) return dp[idx][buy][cap];
+        int profit=0;
+        if(buy){
+        profit=max(-prices[idx]+find(idx+1,0,cap,prices,n,dp),find(idx+1,1,cap,prices,n,dp));
+        }
+        else{
+            profit=max(prices[idx]+find(idx+1,1,cap-1,prices,n,dp),find(idx+1,0,cap,prices,n,dp));
+        }
+        return dp[idx][buy][cap]=profit;
+    }
+public:
+    int maxProfit(vector<int>& prices) {
+        int n=prices.size();
+     vector<vector<vector<int>>> dp(n,vector<vector<int>>(2,vector<int>(3,-1)));
+     return find(0,1,2,prices,n,dp);
+    }
+};
+
+int main() {
+    vector<int> prices = {3, 3, 5, 0, 0, 3, 1, 4};
+    Solution sol;
+    cout << sol.maxProfit(prices) << endl;
+
+    return 0;
+}
+*/
+/*
+buy and sell stock 3 tabulation
+TC-O(N*2*2)
+SC-O(N)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int n=prices.size();
+     vector<vector<vector<int>>> dp(n+1,vector<vector<int>>(2,vector<int>(3,0)));
+     //base case first if cap is 0
+     for(int idx=0;idx<=n;idx++){
+        for(int buy=0;buy<=1;buy++){
+            dp[idx][buy][0]=0;
+        }
+     }
+     //base case to if idx is n
+     for(int buy=0;buy<=1;buy++){
+        for(int cap=0;cap<=2;cap++){
+            dp[n][buy][cap]=0;
+        }
+     }
+     //main part
+     for(int idx=n-1;idx>=0;idx--){
+        for(int buy=0;buy<=1;buy++){
+            for(int cap=1;cap<=2;cap++){
+                int profit=0;
+           if(buy){
+           profit=max(-prices[idx]+dp[idx+1][0][cap],dp[idx+1][1][cap]);
+        }
+        else{
+            profit=max(prices[idx]+dp[idx+1][1][cap-1],dp[idx+1][0][cap]);
+           }
+           dp[idx][buy][cap]=profit;
+            }
+        }
+     }
+     return dp[0][1][2];
+    }
+};
+
+int main() {
+    vector<int> prices = {3, 3, 5, 0, 0, 3, 1, 4};
+    Solution sol;
+    cout << sol.maxProfit(prices) << endl;
+
+    return 0;
+}
+    */
+/*
+stocks 4 memoization
+TC-O(n*2*k)
+SC-O(n*2*k)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+   int find(int idx,int buy,int k,int n,vector<int>&prices,vector<vector<vector<int>>>& dp){
+    if(idx==n || k==0) return 0;
+    if(dp[idx][buy][k]!=-1) return dp[idx][buy][k];
+    int profit=0;
+    if(buy){
+    profit=max(-prices[idx]+find(idx+1,0,k,n,prices,dp),find(idx+1,1,k,n,prices,dp));
+    }
+    else{
+    profit=max(prices[idx]+find(idx+1,1,k-1,n,prices,dp),find(idx+1,0,k,n,prices,dp));
+    }
+    return dp[idx][buy][k]=profit;
+   }
+public:
+    int maxProfit(int k, vector<int>& prices) {
+        int n=prices.size();
+        vector<vector<vector<int>>> dp(n,vector<vector<int>>(2,vector<int>(k+1,-1)));
+        return find(0,1,k,n,prices,dp);
+        
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 7
+    int k = 2;
+    vector<int> prices = {3, 2, 6, 5, 0, 3};
+
+    Solution sol;
+    cout << sol.maxProfit(k, prices) << endl;
+
+    return 0;
+}
+*/
+/*
+stocks 4 tabulation
+TC-O(n*2*k)
+SC-O(n*2*k)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int maxProfit(int k, vector<int>& prices) {
+        int n=prices.size();
+        vector<vector<vector<int>>> dp(n+1,vector<vector<int>>(2,vector<int>(k+1,0)));
+        //base case if idx is n
+        for(int buy=0;buy<=1;buy++){
+            for(int cap=1;cap<=k;cap++){
+                dp[n][buy][cap]=0;
+            }
+        }
+        //base case for k=0
+        for(int i=0;i<n;i++){
+            for(int buy=0;buy<=1;buy++){
+                dp[i][buy][0]=0;
+            }
+        }
+        //main part
+        for(int i=n-1;i>=0;i--){
+            for(int buy=0;buy<=1;buy++){
+                for(int cap=1;cap<=k;cap++){
+                     int profit=0;
+             if(buy){
+               profit=max(-prices[i]+dp[i+1][0][cap],dp[i+1][1][cap]);
+               }
+             else{
+            profit=max(prices[i]+dp[i+1][1][cap-1],dp[i+1][0][cap]);
+                }
+                dp[i][buy][cap]=profit;
+            }
+        }
+    }
+    return dp[0][1][k];
+}
+};
+
+int main() {
+    // Sample input -> expected output: 7
+    int k = 2;
+    vector<int> prices = {3, 2, 6, 5, 0, 3};
+
+    Solution sol;
+    cout << sol.maxProfit(k, prices) << endl;
+
+    return 0;
+}
+    */
+/*
+Sell stock with cooldown memoization
+TC-O(n*2)
+SC-O(n*2)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+     int find(int idx,int buy,vector<int>&prices,int n,vector<vector<int>>& dp){
+    if(idx>=n) return 0;
+    if(dp[idx][buy]!=-1) return dp[idx][buy];
+    int profit=0;
+    if(buy){
+    profit=max(-prices[idx]+find(idx+1,0,prices,n,dp),find(idx+1,1,prices,n,dp));
+    }
+    else{
+    profit=max(prices[idx]+find(idx+2,1,prices,n,dp),find(idx+1,0,prices,n,dp));
+    }
+    return dp[idx][buy]=profit;
+    }
+public:
+    int maxProfit(vector<int>& prices) {
+    int n=prices.size();
+ vector<vector<int>> dp(n,vector<int>(2,-1));
+    return find(0,1,prices,n,dp);
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 3
+    vector<int> prices = {1, 2, 3, 0, 2};
+
+    Solution sol;
+    cout << sol.maxProfit(prices) << endl;
+
+    return 0;
+}
+*/
+/*
+Sell stock with cooldown tabulation
+TC-O(n*2)
+SC-O(n+2)*2
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+    int n=prices.size();
+    vector<vector<int>> dp(n+2,vector<int>(2,-1));
+    dp[n+1][0]=dp[n][0]=dp[n+1][1]=dp[n][1]=0;
+    for(int idx=n-1;idx>=0;idx--){
+        for(int buy=0;buy<=1;buy++){
+            int profit=0;
+            if(buy){
+         profit=max(-prices[idx]+dp[idx+1][0],dp[idx+1][1]);
+            }
+            else{
+          profit=max(prices[idx]+dp[idx+2][1],dp[idx+1][0]);
+            }
+            dp[idx][buy]=profit;
+        }
+    }
+    return dp[0][1];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 3
+    vector<int> prices = {1, 2, 3, 0, 2};
+
+    Solution sol;
+    cout << sol.maxProfit(prices) << endl;
+
+    return 0;
+}
+*/
+/*
+stocks with with transaction fee memoization
+TC-O(n*2)
+SC-O(n*2)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    int find(int idx,int buy,vector<int>&prices,int n,int fee,vector<vector<int>>&dp){
+        if(idx==n) return 0;
+        if(dp[idx][buy]!=-1) return dp[idx][buy];
+        int profit=0;
+        if(buy){
+        profit=max(-prices[idx]+find(idx+1,0,prices,n,fee,dp),find(idx+1,1,prices,n,fee,dp));
+        }
+        else{
+        profit=max(prices[idx]-fee+find(idx+1,1,prices,n,fee,dp),find(idx+1,0,prices,n,fee,dp));
+        }
+     return dp[idx][buy]=profit;
+    }
+public:
+    int maxProfit(vector<int>& prices, int fee) {
+    int n=prices.size();
+    vector<vector<int>> dp(n,vector<int> (2,-1));
+    return find(0,1,prices,n,fee,dp);        
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 8
+    vector<int> prices = {1, 3, 2, 8, 4, 9};
+    int fee = 2;
+
+    Solution sol;
+    cout << sol.maxProfit(prices, fee) << endl;
+
+    return 0;
+}
+*/
+/*
+stocks with with transaction fee memoization
+TC-O(n*2)
+SC-O(n+1)*2
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int maxProfit(vector<int>& prices, int fee) {
+    int n=prices.size();
+    vector<vector<int>> dp(n+1,vector<int> (2,0));
+    dp[n][0]=dp[n][1]=0;
+    for(int idx=n-1;idx>=0;idx--){
+        for(int buy=0;buy<=1;buy++){
+        int profit=0;
+        if(buy){
+        profit=max(-prices[idx]+dp[idx+1][0],dp[idx+1][1]);
+        }
+        else{
+        profit=max(prices[idx]-fee+dp[idx+1][1],dp[idx+1][0]);
+        }
+        dp[idx][buy]=profit;
+        }
+    }
+    return dp[0][1];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 8
+    vector<int> prices = {1, 3, 2, 8, 4, 9};
+    int fee = 2;
+
+    Solution sol;
+    cout << sol.maxProfit(prices, fee) << endl;
+
+    return 0;
+}
+*/
