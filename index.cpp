@@ -17926,3 +17926,222 @@ int main() {
     return 0;
 }
 */
+/*
+subset sum equals to target memoization
+TC-O(n*target)
+SC-O(n*target+O(n))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    bool find(int idx, int sum, vector<int>& arr, int target, vector<vector<int>>& dp) {
+        if (sum == target) return true;
+        if (idx == (int)arr.size()) return false;
+        if (dp[idx][sum] != -1) return dp[idx][sum];
+
+        bool takeit = false;
+        if (sum + arr[idx] <= target) {
+            takeit = find(idx + 1, sum + arr[idx], arr, target, dp);
+        }
+        bool nottakeit = find(idx + 1, sum, arr, target, dp);
+
+        return dp[idx][sum] = (takeit || nottakeit);
+    }
+
+public:
+    bool isSubsetSum(vector<int>& arr, int target) {
+        int n = arr.size();
+        vector<vector<int>> dp(n, vector<int>(target + 1, -1));
+        return find(0, 0, arr, target, dp);
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1 (true)
+    vector<int> arr = {1, 2, 3, 4};
+    int target = 4;
+
+    Solution sol;
+    cout << sol.isSubsetSum(arr, target) << endl;
+
+    return 0;
+}
+*/
+/*
+subset sum equals to target tabulation
+TC-O(n*target)
+SC-O(n*target)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    bool isSubsetSum(vector<int>& arr, int target) {
+        int n = arr.size();
+        
+        for (int idx = 0; idx <= n; idx++) {
+            dp[idx][target] = 1;
+        }
+
+        for(int idx=n-1;idx>=0;idx--){
+            for(int sum=target-1;sum>=0;sum--){
+                bool takeit=(sum+arr[idx]<=target)?dp[idx+1][sum+arr[idx]]:false;
+                bool nottakeit=dp[idx+1][sum];
+                dp[idx][sum]=takeit || nottakeit;
+            }
+        }
+        return dp[0][0];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1 (true)
+    vector<int> arr = {1, 2, 3, 4};
+    int target = 4;
+
+    Solution sol;
+    cout << sol.isSubsetSum(arr, target) << endl;
+
+    return 0;
+}
+*/
+/*
+partiotion sum equals to target memoization
+TC-O(n*target)
+SC-O(n*target)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+     private:
+    bool find(int idx,int sum,int target,vector<int>&nums,vector<vector<int>>&dp){
+        if(sum==target) return true;
+        if(idx==(int)nums.size()) return false;
+        if(dp[idx][sum]!=-1) return dp[idx][sum];
+        bool takeit=false;
+        if(sum+nums[idx]<=target){
+            takeit=find(idx+1,sum+nums[idx],target,nums,dp);
+        }
+        bool nottakeit=find(idx+1,sum,target,nums,dp);
+
+        return dp[idx][sum]=takeit||nottakeit;
+    }
+public:
+    bool canPartition(vector<int>& nums) {
+    int totalsum=0;
+    for(int i=0;i<nums.size();i++){
+        totalsum+=nums[i];
+    }
+    if(totalsum%2==0){
+    vector<vector<int>> dp(nums.size(),vector<int>(totalsum/2+1,-1));
+      return find(0,0,totalsum/2,nums,dp);
+    }
+    else{
+        return false;
+    }    
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1 (true), e.g. {1, 5, 11, 5} -> {1, 5, 5} and {11}
+    vector<int> nums = {1, 5, 11, 5};
+
+    Solution sol;
+    cout << sol.canPartition(nums) << endl;
+
+    return 0;
+}
+*/
+/*
+partiotion sum equals to target tabulation
+TC-O(n*target)
+SC-O(n*target)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    bool canPartition(vector<int>& nums) {
+    int totalsum=0;
+    int n=nums.size();
+    for(int i=0;i<nums.size();i++){
+        totalsum+=nums[i];
+    }
+    if(totalsum%2==1){
+      return false;
+    }    
+    int target=totalsum/2;
+    vector<vector<int>> dp(nums.size()+1,vector<int>(target+1,0));
+    for(int idx=0;idx<nums.size();idx++){
+        dp[idx][target]=1;
+    }
+    for(int idx=n-1;idx>=0;idx--){
+        for(int sum=target-1;sum>=0;sum--){
+            bool takeit=(sum+nums[idx]<=target)?dp[idx+1][sum+nums[idx]]:false;
+            bool nottakeit=dp[idx+1][sum];
+
+            dp[idx][sum]=takeit || nottakeit;
+        }
+    }
+    return dp[0][0];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1 (true), e.g. {1, 5, 11, 5} -> {1, 5, 5} and {11}
+    vector<int> nums = {1, 5, 11, 5};
+
+    Solution sol;
+    cout << sol.canPartition(nums) << endl;
+
+    return 0;
+}
+    */
+/*
+laststoneweight2 tabulation
+TC-O(n*totalsum )
+SC-O(n*totalsum )
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int lastStoneWeightII(vector<int>& stones) {
+        int n=stones.size();
+        if (n == 0) return 0;
+        int totalsum=0;
+        for(int i=0;i<n;i++){
+            totalsum+=stones[i];
+        }
+        int k=totalsum;
+        vector<vector<bool>> dp(n,vector<bool>(k+1,0));
+         for(int i=0;i<n;i++){
+            dp[i][0]=1;
+         }
+         if(stones[0]<=k) dp[0][stones[0]]=1;
+         for(int idx=1;idx<n;idx++){
+            for(int target=1;target<=k;target++){
+                bool nottake=dp[idx-1][target];
+                bool take=0;
+                if(stones[idx]<=target){
+                take=dp[idx-1][target-stones[idx]];
+            }
+            dp[idx][target]=take || nottake;
+            }
+         }
+         int mini=1e9;
+         for(int i=0;i<=totalsum/2;i++){
+            if(dp[n-1][i]==1){
+                mini=min(mini,abs((totalsum-i)-i));
+            }
+         }
+         return mini;
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1
+    vector<int> stones = {2, 7, 4, 1, 8, 1};
+
+    Solution sol;
+    cout << sol.lastStoneWeightII(stones) << endl;
+
+    return 0;
+}
+    */
