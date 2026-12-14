@@ -18221,23 +18221,168 @@ int main() {
     return 0;
 }
 */
+/*
+Count Partitions With Given Difference memoization
+TC-O(n*target)
+SC-O((n*target) + n)
 #include <bits/stdc++.h>
 using namespace std;
-
 class Solution {
+    private:
+    int find(int idx,int sum,int n,vector<int>&arr,int d,vector<vector<int>> &dp,int target){
+     if (idx == n) {
+            return (sum==target) ? 1 : 0;
+        }
+    if(dp[idx][sum]!=-1) return dp[idx][sum];
+        int take =0;
+        if(sum+arr[idx]<=target){
+          take=find(idx + 1, sum + arr[idx], n, arr, d,dp,target);
+        }
+        int nottake = find(idx + 1, sum,n, arr, d,dp,target);
+        return dp[idx][target]=take + nottake;
+    }
 public:
     int countPartitions(vector<int>& arr, int d) {
-    
+        int n=arr.size();
+        int totalsum=0;
+        for(int i=0;i<n;i++){
+            totalsum+=arr[i];
+        }
+        if (totalsum < d || (totalsum - d) % 2 != 0) {
+            return 0;
+        }
+        int target=(totalsum-d)/2;
+        vector<vector<int>> dp(n,vector<int>(target+1,-1));
+    return find(0,0,n,arr,d,dp,target);
     }
 };
 
 int main() {
     // Sample input -> expected output: 1
-    vector<int> arr = {5, 2, 6, 4};
-    int d = 3;
-
+    vector<int> arr = {1,1,2,3};
+    int d = 1;
     Solution sol;
     cout << sol.countPartitions(arr, d) << endl;
 
     return 0;
 }
+    */
+/*
+Count Partitions With Given Difference tabulation
+TC-O(n*target)
+SC-O((n+1)*(target+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int countPartitions(vector<int>& arr, int d) {
+        int n=arr.size();
+        int totalsum=0;
+        for(int i=0;i<n;i++){
+            totalsum+=arr[i];
+        }
+        if (totalsum < d || (totalsum - d) % 2 != 0) {
+            return 0;
+        }
+        int target=(totalsum-d)/2;
+        vector<vector<int>> dp(n+1,vector<int>(target+1,0));
+        dp[n][target]=1;
+        for(int idx=n-1;idx>=0;idx--){
+            for(int sum=target;sum>=0;sum--){
+                int take =0;
+             if(sum+arr[idx]<=target){
+             take=dp[idx+1][sum+arr[idx]];
+        }
+        int nottake =dp[idx+1][sum];
+        dp[idx][sum]=take + nottake;
+            }
+        }
+        return dp[0][0];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1
+    vector<int> arr = {1,1,2,3};
+    int d = 1;
+    Solution sol;
+    cout << sol.countPartitions(arr, d) << endl;
+
+    return 0;
+}
+    */
+/*
+0/1 knapsack memoization
+TC-O(n*W)
+SC-O((n*(W+1)) + n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    int find(int idx,vector<int>&wt,vector<int>&val,int W,int n,int currW,vector<vector<int>> &dp){
+        if (idx == n) return 0;
+        if (dp[idx][currW] != -1) return dp[idx][currW];
+        int take=0;
+        if(currW+wt[idx]<=W){
+        take=val[idx]+find(idx+1,wt,val,W,n,currW+wt[idx],dp);
+        }
+        int nottake=find(idx+1,wt,val,W,n,currW,dp);
+        return dp[idx][currW]=max(take,nottake);
+    }
+public:
+    int knapsack(vector<int>& wt, vector<int>& val, int W) {
+        int n=wt.size();
+        vector<vector<int>> dp(n, vector<int>(W + 1, -1));
+        return find(0,wt,val,W,n,0,dp);
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 13
+    vector<int> wt = {1, 2, 4, 5};
+    vector<int> val = {5, 4, 8, 6};
+    int W = 5;
+    
+    Solution sol;
+    cout << sol.knapsack(wt, val, W) << endl;
+
+    return 0;
+}
+*/
+/*
+0/1 knapsack tabulation
+TC-O(n*W)
+SC-O((n+1)*(W+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int knapsack(vector<int>& wt, vector<int>& val, int W) {
+        int n=wt.size();
+        vector<vector<int>> dp(n+1, vector<int>(W + 1, 0));
+        for(int idx=n-1;idx>=0;idx--){
+            for(int curr=0;curr<=W;curr++){
+                int take=0;
+           if(curr+wt[idx]<=W){
+           take=val[idx]+dp[idx+1][curr+wt[idx]];
+        }
+        int nottake=dp[idx+1][curr];
+        dp[idx][curr]=max(take,nottake);
+            }
+        }
+        return dp[0][0];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 13
+    vector<int> wt = {1, 2, 4, 5};
+    vector<int> val = {5, 4, 8, 6};
+    int W = 5;
+    
+    Solution sol;
+    cout << sol.knapsack(wt, val, W) << endl;
+
+    return 0;
+}
+    */
