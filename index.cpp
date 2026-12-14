@@ -18145,3 +18145,99 @@ int main() {
     return 0;
 }
     */
+/*
+count subsets sum equal to k memoization
+TC-O(n*k)
+SC-O(n*k)+O(n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+    int find(int idx, int currSum,int n,int k,vector<int>&arr,vector<vector<int>> &dp){
+        if (idx == n) {
+            return (currSum == k) ? 1 : 0;
+        }
+        if(dp[idx][currSum]!=-1) return dp[idx][currSum];
+        int take=0;
+        if(currSum+arr[idx]<=k){
+            take=find(idx+1,currSum+arr[idx],n,k,arr,dp);
+        }
+           int nottake=find(idx+1,currSum,n,k,arr,dp);
+           return dp[idx][currSum]= take+nottake;
+    }
+public:
+    int countSubsets(vector<int>& arr, int k) {
+        int n=arr.size();
+        vector<vector<int>> dp(n,vector<int>(k+1,-1));
+       return find(0,0,n,k,arr,dp);
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 3
+    vector<int> arr = {1, 2, 2, 3};
+    int k = 3;
+
+    Solution sol;
+    cout << sol.countSubsets(arr, k) << endl;
+
+    return 0;
+}
+*/
+/*
+count subsets sum equal to k tabulation
+TC-O(n*k)
+SC-O((n+1)*(k+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int countSubsets(vector<int>& arr, int k) {
+        int n=arr.size();
+        vector<vector<int>> dp(n+1,vector<int>(k+1,0));
+            dp[n][k]=1;
+        for(int idx=n-1;idx>=0;idx--){
+            for(int currSum=k;currSum>=0;currSum--){
+                int take=0;
+                if(currSum+arr[idx]<=k){
+                    take=dp[idx+1][currSum+arr[idx]];
+                }
+                int nottake=dp[idx+1][currSum];
+                dp[idx][currSum]=take+nottake;
+            }
+        }
+        return dp[0][0];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 3
+    vector<int> arr = {1, 2, 2, 3};
+    int k = 3;
+
+    Solution sol;
+    cout << sol.countSubsets(arr, k) << endl;
+
+    return 0;
+}
+*/
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int countPartitions(vector<int>& arr, int d) {
+    
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 1
+    vector<int> arr = {5, 2, 6, 4};
+    int d = 3;
+
+    Solution sol;
+    cout << sol.countPartitions(arr, d) << endl;
+
+    return 0;
+}
