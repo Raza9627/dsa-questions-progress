@@ -18386,3 +18386,85 @@ int main() {
     return 0;
 }
     */
+/*
+min coins memoization
+TC-O(n*amount)
+SC-O((n*(amount+1)) + n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+private:
+    int find(int idx, vector<int>& coins, int amount, vector<vector<int>> &dp) {
+        if (idx == 0) {
+            return (amount % coins[0] == 0) ? (amount / coins[0]) : (int)1e9;
+        }
+        if(dp[idx][amount]!=-1) return dp[idx][amount];
+        int nottake = find(idx - 1, coins, amount,dp);
+        int take = (int)1e9;
+        if (coins[idx] <= amount) {
+            take = 1 + find(idx, coins, amount - coins[idx],dp);
+        }
+
+        return dp[idx][amount]=min(take, nottake);
+    }
+
+public:
+    int coinChange(vector<int>& coins, int amount) {
+        int n = (int)coins.size();
+        vector<vector<int>> dp(n, vector<int>(amount + 1, -1));
+        int ans = find(n - 1, coins, amount,dp);
+        return (ans >= (int)1e9) ? -1 : ans;
+    }
+};
+int main() {
+    // Sample input -> expected output: 3
+    vector<int> coins = {1, 2, 5};
+    int amount = 11;
+
+    Solution sol;
+    cout << sol.coinChange(coins, amount) << endl;
+
+    return 0;
+}
+*/
+/*
+min coins tabulation
+TC-O(n*amount)
+SC-O(n*(amount+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int coinChange(vector<int>& coins, int amount) {
+           int n = (int)coins.size();
+        vector<vector<int>> dp(n, vector<int>(amount + 1, 0));
+        //base case
+        for(int amt=0;amt<=amount;amt++){
+            dp[0][amt]=(amt%coins[0]==0)?(amt/coins[0]):(int)1e9;
+        }
+        //main
+        for(int idx=1;idx<n;idx++){
+            for(int amt=0;amt<=amount;amt++){
+        int nottake = dp[idx-1][amt];
+        int take = (int)1e9;
+        if (coins[idx] <= amt) {
+            take = 1 + dp[idx][amt-coins[idx]];
+        }
+        dp[idx][amt]=min(take,nottake);
+            }
+        }
+        int ans = dp[n - 1][amount];
+        return (ans >= (int)1e9) ? -1 : ans;
+    }
+};
+int main() {
+    // Sample input -> expected output: 3
+    vector<int> coins = {1, 2, 5};
+    int amount = 11;
+
+    Solution sol;
+    cout << sol.coinChange(coins, amount) << endl;
+
+    return 0;
+}
+    */
