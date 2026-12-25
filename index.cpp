@@ -18468,3 +18468,317 @@ int main() {
     return 0;
 }
     */
+/*
+coins change 2 memoization
+TC-O(n*amount)
+SC-O((n*(amount+1)) + n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+    int find(int idx,vector<int>&coins,int amount,int n,vector<vector<int>>&dp){
+      if(idx==n){
+            if(amount==0) return 1;
+            else return 0;
+        }
+        if(dp[idx][amount]!=-1) return dp[idx][amount];
+        int nottake=find(idx+1,coins,amount,n,dp);
+        int take=0;
+        if(coins[idx]<=amount){
+            take=find(idx,coins,amount-coins[idx],n,dp);
+        }
+        return dp[idx][amount]= take+nottake;
+    }
+public:
+    int change(int amount, vector<int>& coins) {
+        int n=coins.size();
+        vector<vector<int>> dp(n,vector<int>(amount+1,-1));
+        return find(0,coins,amount,n,dp);
+    }
+};
+int main() {
+    // Sample input -> expected output: 4
+    int amount = 5;
+    vector<int> coins = {1, 2, 5};
+
+    Solution sol;
+    cout << sol.change(amount, coins) << endl;
+
+    return 0;
+}
+*/
+/*
+coins change 2 tabulation
+TC-O(n*amount)
+SC-O((n+1)*(amount+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int change(int amount, vector<int>& coins) {
+        int n = coins.size();
+        vector<vector<unsigned long long>> dp(n + 1, vector<unsigned long long>(amount + 1, 0));
+        dp[n][0] = 1;
+
+        for (int idx = n - 1; idx >= 0; idx--) {
+            for (int amt = 0; amt <= amount; amt++) {
+                unsigned long long nottake = dp[idx + 1][amt];
+                unsigned long long take = 0;
+                if (coins[idx] <= amt) {
+                    take = dp[idx][amt - coins[idx]];
+                }
+                dp[idx][amt] = take + nottake;
+            }
+        }
+        return dp[0][amount];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 4
+    int amount = 5;
+    vector<int> coins = {1, 2, 5};
+
+    Solution sol;
+    cout << sol.change(amount, coins) << endl;
+
+    return 0;
+}
+*/
+/*
+Unbounded knapsack memoization
+TC-O(n*W)
+SC-O((n*(W+1)) + n)
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+private:
+    int solve(int idx, int remW, vector<int>& val, vector<int>& wt, vector<vector<int>>& dp) {
+        if (idx == (int)wt.size()) return 0;
+        if (dp[idx][remW] != -1) return dp[idx][remW];
+
+        int notTake = solve(idx + 1, remW, val, wt, dp);
+        int take = 0;
+        if (wt[idx] <= remW) {
+            take = val[idx] + solve(idx, remW - wt[idx], val, wt, dp);
+        }
+
+        return dp[idx][remW] = max(take, notTake);
+    }
+
+public:
+    int unboundedKnapsack(int n, int W, vector<int>& val, vector<int>& wt) {
+        vector<vector<int>> dp(n, vector<int>(W + 1, -1));
+        return solve(0, W, val, wt, dp);
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 110
+    int n = 3;
+    int W = 10;
+    vector<int> val = {5, 11, 13};
+    vector<int> wt = {2, 4, 6};
+
+    Solution sol;
+    cout << sol.unboundedKnapsack(n, W, val, wt) << endl;
+
+    return 0;
+}
+*/
+/*
+Unbounded knapsack tabulation
+TC-O(n*W)
+SC-O((n+1)*(W+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int unboundedKnapsack(int n, int W, vector<int>& val, vector<int>& wt) {
+        vector<vector<int>> dp(n + 1, vector<int>(W + 1, 0));
+
+        for (int idx = n - 1; idx >= 0; idx--) {
+            for (int remW = 0; remW <= W; remW++) {
+                int notTake = dp[idx + 1][remW];
+                int take = 0;
+                if (wt[idx] <= remW) {
+                    take = val[idx] + dp[idx][remW - wt[idx]];
+                }
+                dp[idx][remW] = max(take, notTake);
+            }
+        }
+
+        return dp[0][W];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 110
+    int n = 3;
+    int W = 10;
+    vector<int> val = {5, 11, 13};
+    vector<int> wt = {2, 4, 6};
+
+    Solution sol;
+    cout << sol.unboundedKnapsack(n, W, val, wt) << endl;
+
+    return 0;
+}
+*/
+/*
+Rod cutting memoization
+TC-O(n^2)
+SC-O(n^2 + n)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+    int find(int idx,vector<int> &price,int n,vector<vector<int>> &dp){
+        if(idx == (int)price.size()) return 0;
+        if(dp[idx][n]!=-1) return dp[idx][n];
+        int nottake=find(idx+1,price,n,dp);
+        int take=INT_MIN;
+        int rodLength=idx+1;
+        if(rodLength<=n){
+            take=price[idx]+find(idx,price,n-rodLength,dp);
+        }
+        return dp[idx][n]=max(take,nottake);
+    }
+public:
+    int cutRod(vector<int>& price, int n) {
+    vector<vector<int>> dp(price.size(), vector<int>(n + 1, -1)); 
+     return find(0,price,n,dp);
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 22
+    int n = 8;
+    vector<int> price = {1, 5, 8, 9, 10, 17, 17, 20};
+
+    Solution sol;
+    cout << sol.cutRod(price, n) << endl;
+
+    return 0;
+}
+*/
+/*
+Rod cutting tabulation
+TC-O(n*n)
+SC-O((n+1)*(n+1))
+
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int cutRod(vector<int>& price, int n) {
+    vector<vector<int>> dp(price.size()+1, vector<int>(n + 1, 0)); 
+     //base case
+     for(int i=0;i<=n;i++){
+        dp[n][i]=0;
+     }
+     //main
+     for(int idx=n-1;idx>=0;idx--){
+        for(int N=0;N<=n;N++){
+            int nottake=dp[idx+1][N];
+            int take=INT_MIN;
+            int rodLength=idx+1;
+            if(rodLength<=N){
+            take=price[idx]+dp[idx][N-rodLength];
+        }  
+        dp[idx][N]=max(take,nottake);
+        }
+     }
+     return dp[0][n];
+    }
+};
+
+int main() {
+    // Sample input -> expected output: 22
+    int n = 8;
+    vector<int> price = {1, 5, 8, 9, 10, 17, 17, 20};
+
+    Solution sol;
+    cout << sol.cutRod(price, n) << endl;
+
+    return 0;
+}
+    */
+/*
+LCS memoization
+TC-O(n*m)
+SC-O(n*m + n + m)
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+    private:
+    int find(int idx1,int idx2,string& text1,string& text2,vector<vector<int>> &dp){
+        if(idx1<0 || idx2<0) return 0;
+        if(dp[idx1][idx2]!=-1) return dp[idx1][idx2];
+        if(text1[idx1]==text2[idx2]){
+            return dp[idx1][idx2]=1+find(idx1-1,idx2-1,text1,text2,dp);
+        }
+
+        return dp[idx1][idx2]= max(find(idx1-1,idx2,text1,text2,dp),find(idx1,idx2-1,text1,text2,dp));
+    }
+public:
+    int longestCommonSubsequence(string text1, string text2) {
+        vector<vector<int>> dp(text1.size(), vector<int>(text2.size(), -1));
+        return find(text1.size()-1,text2.size()-1,text1,text2,dp);
+    }
+};
+int main() {
+    // Sample input -> expected output: 3 ("ace")
+    string text1 = "abcde";
+    string text2 = "ace";
+
+    Solution sol;
+    cout << sol.longestCommonSubsequence(text1, text2) << endl;
+
+    return 0;
+}
+*/
+/*
+LCS tabulation
+TC-O(n*m)
+SC-O((n+1)*(m+1))
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int longestCommonSubsequence(string text1, string text2) {
+        int n = text1.size();
+        int m = text2.size();
+        vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+        // base 1
+        for (int j = 0; j <= m; j++)
+            dp[0][j] = 0;
+        // base 2
+        for (int i = 0; i <= n; i++)
+            dp[i][0] = 0;
+        // main
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+                if (text1[i - 1] == text2[j - 1]) {
+                    dp[i][j] = 1 + dp[i - 1][j - 1];
+                } else {
+
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+        return dp[n][m];
+    }
+};
+int main() {
+    // Sample input -> expected output: 3 ("ace")
+    string text1 = "abcde";
+    string text2 = "ace";
+
+    Solution sol;
+    cout << sol.longestCommonSubsequence(text1, text2) << endl;
+
+    return 0;
+}
+*/
